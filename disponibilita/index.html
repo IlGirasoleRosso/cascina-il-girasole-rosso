@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20271f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Girasole">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>Girasole · Disponibilità</title>
+<style>
+:root{color-scheme:dark;--bg:#1e261f;--panel:#293329;--panel2:#323d31;--ink:#f4eedf;--muted:#b9b69f;--gold:#d8b66d;--green:#718b69;--red:#b96f68;--line:#465141}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#344333 0,#1e261f 58%);color:var(--ink);font:16px system-ui,-apple-system,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+main{max-width:620px;margin:auto;padding:20px 0 34px}.brand{display:flex;align-items:center;gap:12px;margin:6px 0 22px}.sun{font-size:32px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.brand h1{font:600 23px Georgia,serif;margin:2px 0}.sub{color:var(--muted);font-size:13px}
+.panel{background:#293329eF;border:1px solid var(--line);border-radius:20px;padding:16px;margin:13px 0;box-shadow:0 12px 30px #0002}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 8px}
+select,button{font:inherit}select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:13px;border-radius:12px;font-size:16px}
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.monthbar h2{font:600 21px Georgia,serif;text-transform:capitalize;margin:0}.nav{border:1px solid var(--line);background:var(--panel2);color:var(--ink);width:42px;height:42px;border-radius:12px;font-size:22px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:0 0 13px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.free{background:var(--green)}.busy{background:var(--red)}.selected{background:var(--gold)}
+.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.week div{text-align:center;color:var(--muted);font-size:11px;padding:4px 0}.day{min-height:58px;border:1px solid var(--line);border-radius:11px;background:#20291f;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:5px 1px}.day .num{font-size:14px}.day .state{font-size:9px;letter-spacing:.2px;color:var(--muted)}.day.is-busy{background:#553a38;border-color:#94615c}.day.is-selected{outline:2px solid var(--gold);background:#51472f}.day.out{opacity:.22}.day:disabled{opacity:.15}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.action{border:0;border-radius:13px;padding:13px 8px;font-weight:650;font-size:14px}.markbusy{background:var(--red);color:white}.markfree{background:var(--green);color:white}.clear{background:transparent;color:var(--muted);border:1px solid var(--line);padding:10px 14px;border-radius:12px}
+.info{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px 0}.count{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:13px}.count strong{color:var(--ink);font-size:18px}
+.footer{text-align:center;color:#8f9988;font-size:11px;margin:22px 0}
+@media(min-width:480px){.day{min-height:68px}.day .num{font-size:16px}.day .state{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><div class="sun">🌻</div><div><div class="eyebrow">Cascina Il Girasole Rosso</div><h1>Disponibilità</h1><div class="sub">Il calendario dei vostri alloggi</div></div></header>
+<section class="panel">
+<label for="unit">Scegli l'alloggio</label>
+<select id="unit"><option>Il Rifugio</option><option>Il Nido</option><option>Camera del Sole</option></select>
+</section>
+<section class="panel">
+<div class="monthbar"><button class="nav" id="prev" aria-label="Mese precedente">‹</button><h2 id="month"></h2><button class="nav" id="next" aria-label="Mese successivo">›</button></div>
+<div class="legend"><span><i class="dot free"></i>Libero</span><span><i class="dot busy"></i>Occupato</span><span><i class="dot selected"></i>Selezionato</span></div>
+<div class="week"><div>Lun</div><div>Mar</div><div>Mer</div><div>Gio</div><div>Ven</div><div>Sab</div><div>Dom</div></div>
+<div class="days" id="days"></div>
+<div class="count"><span>Giorni occupati nel mese</span><strong id="count">0</strong></div>
+<div class="info">Tocca una o più date sul calendario, poi scegli se segnarle occupate o libere. Le modifiche vengono salvate su questo dispositivo.</div>
+<div class="actions"><button class="action markbusy" id="busy">Segna OCCUPATO</button><button class="action markfree" id="free">Segna LIBERO</button></div>
+<div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="clear" id="clear">Deseleziona date</button></div>
+</section>
+<div class="footer">Girasole · uno spazio semplice per tenere tutto sotto controllo</div>
+</main>
+<script>
+const units=['Il Rifugio','Il Nido','Camera del Sole'];let cursor=new Date();cursor.setDate(1);let chosen=new Set();let data={};
+try{data=JSON.parse(localStorage.getItem('girasole-availability-v1')||'{}')}catch(e){data={}}
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
+const key=(u,d)=>u+'|'+d;
+function dateKey(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d)}
+function render(){
+ const u=$('unit').value,y=cursor.getFullYear(),m=cursor.getMonth();
+ $('month').textContent=new Intl.DateTimeFormat('it-IT',{month:'long',year:'numeric'}).format(cursor);
+ const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
+ const grid=$('days');grid.innerHTML='';let busyCount=0;
+ for(let i=0;i<42;i++){
+  let day=i-first+1,valid=day>=1&&day<=days,shown=day<1?prevDays+day:day>days?day-days:day;
+  const dt=new Date(y,m,day);const k=dateKey(dt.getFullYear(),dt.getMonth(),dt.getDate());const occupied=!!data[key(u,k)];
+  if(valid&&occupied)busyCount++;
+  const b=document.createElement('button');b.className='day'+(!valid?' out':'')+(occupied&&valid?' is-busy':'')+(chosen.has(k)?' is-selected':'');b.disabled=!valid;
+  b.innerHTML='<span class="num">'+shown+'</span><span class="state">'+(occupied?'Occupato':chosen.has(k)?'Scelto':'Libero')+'</span>';
+  b.addEventListener('click',()=>{chosen.has(k)?chosen.delete(k):chosen.add(k);render()});grid.appendChild(b);
+ }
+ $('count').textContent=busyCount;
+}
+function save(){localStorage.setItem('girasole-availability-v1',JSON.stringify(data));render()}
+$('unit').addEventListener('change',()=>{chosen.clear();render()});
+$('prev').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);chosen.clear();render()};
+$('next').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);chosen.clear();render()};
+$('busy').onclick=()=>{if(!chosen.size){alert('Seleziona prima una o più date.');return}for(const d of chosen)data[key($('unit').value,d)]=true;chosen.clear();save()};
+$('free').onclick=()=>{if(!chosen.size){alert('Seleziona prima una o più date.');return}for(const d of chosen)delete data[key($('unit').value,d)];chosen.clear();save()};
+$('clear').onclick=()=>{chosen.clear();render()};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
